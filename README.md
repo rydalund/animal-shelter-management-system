@@ -162,36 +162,44 @@ classDiagram
         +Run() void
         -ShowMenu() void
         -ShowAnimals() void
-        -RegisterAnimal() void
         -AdoptAnimal() void
+        -RegisterAnimal() void      
         -ShowCapacity() void
+        +Exit() void
     }
 
     class Shelter {
         -List~Animal~ animals
-        -int nextId
         +int MaxCapacity
-        +int AvailableSpaces
+        +int AnimalCount
+        +int AvailableCapacity
         +Shelter(int maxCapacity)
-        +RegisterAnimal(string name, string species, int age) bool
-        +AdoptAnimal(int id) bool
         +GetAnimals() IReadOnlyList~Animal~
         +GetAnimalById(int id) Animal?
+        +RegisterAnimal(string name, string species, Sex Sex, int age) bool
+        +AdoptAnimal(int id) bool
     }
 
     class Animal {
         +int Id
         +string Name
         +string Species
+        +Sex Sex
         +int Age
-        +DateTime ArrivalDate
-        +Animal(int id, string name, string species, int age)
+        +Animal(int id, string name, string species, enum Sex, int age)
+    }
+
+    class Sex {
+        <<enumeration>>
+        Male
+        Female
     }
 
     Program ..> ConsoleMenu : creates
     Program ..> Shelter : creates
     ConsoleMenu --> Shelter : uses
     Shelter "1" o-- "0..*" Animal : manages
+    Animal ..> Sex : uses
 ```
 
 ### Class Responsibilities
@@ -202,6 +210,7 @@ classDiagram
 | ConsoleMenu | User interaction and navigation |
 | Shelter | Animal management and business logic |
 | Animal | Represents an individual animal |
+| `Sex` | Enumeration of supported animal sex values |
 
 ## 📁 Planned Project Structure
 
@@ -215,6 +224,7 @@ ShelterManager/
 │   ├── Program.cs
 │   ├── Models/
 │   │   └── Animal.cs
+│   │   └── Sex.cs
 │   ├── Services/
 │   │   └── Shelter.cs
 │   └── UI/
