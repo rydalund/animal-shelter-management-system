@@ -212,6 +212,46 @@ classDiagram
 | Animal | Represents an individual animal |
 | `Sex` | Enumeration of supported animal sex values |
 
+
+### Sequence Diagram – Animal Registration
+
+The following sequence diagram illustrates how the user interface, business logic and data model interact when registering a new animal in the shelter.
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant ConsoleMenu
+    participant Shelter
+    participant Animal
+
+    User->>ConsoleMenu: Select register animal
+    ConsoleMenu->>User: Ask for animal details
+    User->>ConsoleMenu: Enter name, species, sex and age
+    ConsoleMenu->>Shelter: RegisterAnimal(name, species, sex, age)
+
+    Shelter->>Shelter: Check capacity and validate data
+
+    alt Space available and valid data
+        Shelter->>Animal: Create animal with unique ID
+        Animal-->>Shelter: Animal instance
+        Shelter->>Shelter: Add animal to collection
+        Shelter-->>ConsoleMenu: true
+        ConsoleMenu-->>User: Registration successful
+    else Shelter full or invalid data
+        Shelter-->>ConsoleMenu: false
+        ConsoleMenu-->>User: Registration failed
+    end
+```
+
+This interaction demonstrates the separation of responsibilities:
+
+- **ConsoleMenu:** Collects user input and displays the result.
+- **Shelter:** Validates animal data, checks capacity, generates a unique ID and manages the animal collection.
+- **Animal:** Represents the newly registered animal.
+
+The business logic remains independent of the user interface, allowing shelter operations to be tested independently using xUnit.
+
+
 ## 📁 Planned Project Structure
 
 ```text
