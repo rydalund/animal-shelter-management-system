@@ -390,7 +390,7 @@ A feature is considered complete when:
 | Developer | GitHub |
 | --- | --- |
 | Magnus Quist | @rydalund |
-| Marie Hellström | @@TKTsunamiMH |
+| Marie Hellström | @TKTsunamiMH |
 | Nikita Pavlenko  | @iamnotmykita |
 | Salama Mohammed | @salama-awad-ds-net |
 
