@@ -25,7 +25,7 @@ public class Shelter
     /// <exception cref="InvalidOperationException">
     /// Thrown if more than one animal has the same ID.
     /// </exception>
-    public Animal? GetAnimalById(int id) => _animals.SingleOrDefault(a => a.ID == id);
+    public Animal? GetAnimalById(int id) => _animals.SingleOrDefault(a => a.Id == id);
 
     public bool RegisterAnimal(int id, string name, string species, Sex sex, int age)
     {

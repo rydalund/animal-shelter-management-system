@@ -32,7 +32,7 @@ public class ShelterTests
 
         Assert.True(result);
         var animal = shelter.GetAnimalById(1);
-        Assert.Equal(1, animal?.ID);
+        Assert.Equal(1, animal?.Id);
         Assert.Equal("Fido", animal?.Name);
         Assert.Equal("Dog", animal?.Species);
         Assert.Equal(Sex.Male, animal?.Sex);
