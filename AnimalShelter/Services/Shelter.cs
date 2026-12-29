@@ -6,8 +6,14 @@ namespace AnimalShelter.Services;
 public class Shelter
 {
     private readonly List<Animal> _animals = [];
+
+    // This is used to generate a unique ID for each animal.
+    // It will be replaced by a better ID generation strategy in the future.
+    private int _nextId = 1;
+
     public int MaxCapacity { get; }
-    public int CurrentCapacity => MaxCapacity - _animals.Count;
+    public int AnimalCount => _animals.Count;
+    public int AvailableCapacity => MaxCapacity - AnimalCount;
 
     public Shelter(int maxCapacity)
     {
@@ -27,13 +33,14 @@ public class Shelter
     /// </exception>
     public Animal? GetAnimalById(int id) => _animals.SingleOrDefault(a => a.Id == id);
 
-    public bool RegisterAnimal(int id, string name, string species, Sex sex, int age)
+    public bool RegisterAnimal(string name, string species, Sex sex, int age, int? id = null)
     {
-        if (CurrentCapacity <= 0 || GetAnimalById(id) is not null)
+        if (AvailableCapacity <= 0 || (id is not null && GetAnimalById(id.Value) is not null))
         {
             return false;
         }
-        _animals.Add(new Animal(id, name, species, sex, age));
+
+        _animals.Add(new Animal(id ?? GetNextId(), name, species, sex, age));
         return true;
     }
 
@@ -41,5 +48,16 @@ public class Shelter
     {
         var animal = GetAnimalById(id);
         return animal is not null && _animals.Remove(animal);
+    }
+
+    // Skips IDs that are already in use. The whole ID generation strategy will be replaced in the future.
+    private int GetNextId()
+    {
+        while (GetAnimalById(_nextId) is not null)
+        {
+            _nextId++;
+        }
+
+        return _nextId;
     }
 }
