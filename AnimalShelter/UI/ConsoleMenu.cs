@@ -3,7 +3,6 @@ using AnimalShelter.Models;
 using AnimalShelter.Services;
 
 namespace AnimalShelter.UI;
-///short explaintion of the code -- Salama ---
 
 /// <summary>
 /// Handles user interaction and menu navigation for the Animal Shelter console application.
@@ -19,7 +18,7 @@ public class ConsoleMenu
 
     /// <summary>
     /// Starts the main menu loop until the user chooses to exit.
-   
+    /// </summary>
     public void Start()
     {
         bool running = true;
@@ -71,7 +70,7 @@ public class ConsoleMenu
 
     /// <summary>
     /// Displays all animals currently registered in the shelter.
-   
+    /// </summary>
     private void ViewAllAnimals()
     {
         Console.Clear();
@@ -97,14 +96,13 @@ public class ConsoleMenu
 
     /// <summary>
     /// Prompts for an animal ID and attempts to adopt it from the shelter.
-  
+    /// </summary>
     private void AdoptAnimal()
     {
         Console.Clear();
         Console.WriteLine("--- Adopt an Animal ---");
         Console.Write("Enter animal ID to adopt: ");
 
-        // Validate that the input is a valid integer ID
         if (int.TryParse(Console.ReadLine(), out int id))
         {
             bool adopted = _shelter.AdoptAnimal(id);
@@ -121,7 +119,7 @@ public class ConsoleMenu
 
     /// <summary>
     /// Collects animal details from the user, validates input, and registers the animal.
-   
+    /// </summary>
     private void RegisterAnimal()
     {
         Console.Clear();
@@ -131,6 +129,7 @@ public class ConsoleMenu
         if (_shelter.AvailableCapacity <= 0)
         {
             Console.WriteLine("Shelter is full! Cannot register more animals.");
+            Console.WriteLine("\nPress any key to return...");
             Console.ReadKey();
             return;
         }
@@ -147,6 +146,7 @@ public class ConsoleMenu
         if (!Enum.TryParse<Sex>(sexInput, ignoreCase: true, out var sex))
         {
             Console.WriteLine("Invalid sex. Please enter Male or Female.");
+            Console.WriteLine("Registration failed. Press any key to return...");
             Console.ReadKey();
             return;
         }
@@ -155,6 +155,7 @@ public class ConsoleMenu
         if (!int.TryParse(Console.ReadLine(), out int age))
         {
             Console.WriteLine("Invalid age. Please enter a number.");
+            Console.WriteLine("Registration failed. Press any key to return...");
             Console.ReadKey();
             return;
         }
@@ -166,7 +167,6 @@ public class ConsoleMenu
         }
         catch (ArgumentException ex)
         {
-            // Catches validation errors thrown by the Animal constructor (e.g., empty name, negative age)
             Console.WriteLine($"Validation error: {ex.Message}");
         }
 
